@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSBC | Online Banking Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__brand">
+        <img class="logo__img" src="https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg" alt="HSBC">
+      </div>
+      <nav class="sidenav">
+        <a href="#" class="sidenav__link is-active"><i data-lucide="layout-dashboard"></i><span>Overview</span></a>
+        <a href="#" class="sidenav__link"><i data-lucide="wallet"></i><span>Accounts</span></a>
+        <a href="#" class="sidenav__link"><i data-lucide="arrow-left-right"></i><span>Payments</span></a>
+        <a href="#" class="sidenav__link"><i data-lucide="credit-card"></i><span>Cards</span></a>
+        <a href="#" class="sidenav__link"><i data-lucide="line-chart"></i><span>Investments</span></a>
+        <a href="#" class="sidenav__link"><i data-lucide="receipt"></i><span>Statements</span></a>
+        <a href="#" class="sidenav__link"><i data-lucide="settings"></i><span>Settings</span></a>
+      </nav>
+      <a href="#" class="sidenav__link sidenav__logout"><i data-lucide="log-out"></i><span>Log off</span></a>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="icon-btn topbar__menu" id="menuBtn" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+        <div class="topbar__title">
+          <h1>Good afternoon, Alex</h1>
+          <p>Monday, 2 June 2026</p>
+        </div>
+        <div class="topbar__search">
+          <i data-lucide="search"></i>
+          <input type="text" id="txnSearch" placeholder="Search transactions…" aria-label="Search transactions">
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot"></span></button>
+        <div class="avatar" aria-label="Account">AM</div>
+      </header>
+
+      <main class="content">
+        <!-- Quick actions -->
+        <section class="quick-actions reveal" aria-label="Quick actions">
+          <button class="qa"><span class="qa__ico"><i data-lucide="send"></i></span>Send money</button>
+          <button class="qa"><span class="qa__ico"><i data-lucide="file-text"></i></span>Pay a bill</button>
+          <button class="qa"><span class="qa__ico"><i data-lucide="smartphone"></i></span>Top up</button>
+          <button class="qa"><span class="qa__ico"><i data-lucide="arrow-left-right"></i></span>Move money</button>
+          <button class="qa"><span class="qa__ico"><i data-lucide="plus-circle"></i></span>New payee</button>
+          <button class="qa"><span class="qa__ico"><i data-lucide="download"></i></span>Statement</button>
+        </section>
+
+        <!-- Account summary cards -->
+        <section class="stat-row reveal" aria-label="Account balances">
+          <article class="balance-card balance-card--primary">
+            <div class="balance-card__top">
+              <span>Total balance</span>
+              <i data-lucide="trending-up"></i>
+            </div>
+            <strong class="balance-card__amount" data-count="48920.65" data-prefix="£">£48,920.65</strong>
+            <span class="balance-card__delta delta--up"><i data-lucide="arrow-up-right"></i> 3.2% this month</span>
+          </article>
+          <article class="balance-card">
+            <div class="balance-card__top"><span>Current account</span><i data-lucide="wallet"></i></div>
+            <strong class="balance-card__amount" data-count="12430.18" data-prefix="£">£12,430.18</strong>
+            <span class="balance-card__sub">•••• 4021</span>
+          </article>
+          <article class="balance-card">
+            <div class="balance-card__top"><span>Savings (ISA)</span><i data-lucide="piggy-bank"></i></div>
+            <strong class="balance-card__amount" data-count="31200" data-prefix="£">£31,200.00</strong>
+            <span class="balance-card__delta delta--up"><i data-lucide="arrow-up-right"></i> 4.1% AER</span>
+          </article>
+          <article class="balance-card">
+            <div class="balance-card__top"><span>Credit card</span><i data-lucide="credit-card"></i></div>
+            <strong class="balance-card__amount" data-count="-1290.47" data-prefix="£">−£1,290.47</strong>
+            <span class="balance-card__sub">Due 15 Jun</span>
+          </article>
+        </section>
+
+        <!-- Charts row -->
+        <section class="grid-2 reveal">
+          <article class="panel">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">Cash flow</h2>
+                <p class="panel__sub">Money in vs out</p>
+              </div>
+              <div class="seg" id="rangeToggle" role="group" aria-label="Time range">
+                <button class="seg__btn is-active" data-range="6">6M</button>
+                <button class="seg__btn" data-range="12">1Y</button>
+              </div>
+            </div>
+            <div class="legend">
+              <span class="legend__item"><i class="dot dot--in"></i> In</span>
+              <span class="legend__item"><i class="dot dot--out"></i> Out</span>
+            </div>
+            <div class="chart-host">
+              <canvas id="flowChart" height="260" aria-label="Cash flow chart"></canvas>
+              <div class="chart-tip" id="flowTip" hidden></div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">Spending breakdown</h2>
+                <p class="panel__sub">June 2026</p>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="donutChart" width="180" height="180" aria-label="Spending breakdown chart"></canvas>
+              <div class="donut-center" id="donutCenter">
+                <span>Spent</span>
+                <strong>£2,140</strong>
+              </div>
+            </div>
+            <ul class="cat-list" id="catList"></ul>
+          </article>
+        </section>
+
+        <!-- Transactions + sidebar widgets -->
+        <section class="grid-2 grid-2--wide reveal">
+          <article class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Recent transactions</h2>
+              <a href="#" class="link-arrow">View all <i data-lucide="arrow-right"></i></a>
+            </div>
+            <table class="txn">
+              <thead>
+                <tr><th>Description</th><th>Category</th><th>Date</th><th class="txn__amt">Amount</th></tr>
+              </thead>
+              <tbody id="txnBody"></tbody>
+            </table>
+            <p class="txn__empty" id="txnEmpty" hidden>No transactions match your search.</p>
+          </article>
+
+          <div class="stack">
+            <article class="panel card-visual">
+              <div class="bankcard" id="bankcard">
+                <div class="bankcard__top">
+                  <span>HSBC Premier</span>
+                  <i data-lucide="wifi"></i>
+                </div>
+                <span class="bankcard__chip"></span>
+                <div class="bankcard__num">4021 •••• •••• 8847</div>
+                <div class="bankcard__bottom">
+                  <div><small>Card holder</small><span>ALEX MORGAN</span></div>
+                  <div><small>Expires</small><span>09/29</span></div>
+                </div>
+                <div class="bankcard__frozen"><i data-lucide="snowflake"></i><span>Card frozen</span></div>
+              </div>
+              <div class="card-actions">
+                <button class="pill" id="freezeBtn"><i data-lucide="snowflake"></i> Freeze</button>
+                <button class="pill"><i data-lucide="eye"></i> Details</button>
+                <button class="pill"><i data-lucide="settings-2"></i> Limits</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <h2 class="panel__title">Savings goal</h2>
+              <p class="panel__sub">House deposit</p>
+              <div class="goal">
+                <div class="goal__bar"><span class="goal__fill" data-fill="68" style="width:0%"></span></div>
+                <div class="goal__meta"><strong>£31,200</strong> of £45,000 · <span class="goal__pct">68%</span></div>
+              </div>
+              <button class="btn btn--primary btn--block"><i data-lucide="plus"></i> Add funds</button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

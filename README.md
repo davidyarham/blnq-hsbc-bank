@@ -1,2 +1,1 @@
-# blnq-hsbc-bank
-Created with Blnq Studio
+# Blnq Project
